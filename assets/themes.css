@@ -95,6 +95,11 @@ html[data-theme] .foot-copy { border-top-color: var(--foot-line); color: var(--m
 /* ── первый экран: у всех вариантов капля, как в основном (цвета капли и пятен фона — из палитры схемы).
    Нарисованные помещения (scripts/brand/hero_scenes.py) убраны 02.12.2026 — см. историю git ── */
 html[data-strict]:not([data-theme]) { --accent: var(--violet); }   /* «Текущая строгая»: акцент — фиолетовый заказчика */
+/* «Текущая строгая»: подвал синий (фирменный цвет), текст светлый */
+html[data-strict]:not([data-theme]) .foot { background: var(--brand); color: rgba(255, 255, 255, .72); }
+html[data-strict]:not([data-theme]) .foot a { color: #fff; }
+html[data-strict]:not([data-theme]) .foot a:hover { color: var(--mint); }
+html[data-strict]:not([data-theme]) .foot-copy { border-top-color: rgba(255, 255, 255, .18); color: rgba(255, 255, 255, .65); }
 
 
 /* ── пункт «Цвета» в шапке: список схем выпадает под ним ── */
