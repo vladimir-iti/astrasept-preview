@@ -328,7 +328,8 @@
         <li class="ci" data-id="${p.id}">
           <a class="ci-img" href="${esc(p.url)}">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" width="72" height="72">` : '<span class="noimg"></span>'}</a>
           <div class="ci-main"><a href="${esc(p.url)}">${esc(p.name)}</a>${volTag(p, items[p.id])}<small>${p.price !== null ? (() => { const l = line(p, items[p.id]);
-            return esc(fmt(l.sum)) + (l.disc ? `, скидка ${p.vol[1]}% за объём` : '') + (items[p.id] > 1 ? ` (${esc(p.price_text)} за шт.)` : ''); })() : esc(p.price_text)}</small></div>
+            return esc(fmt(l.sum)) + (l.disc ? ` (${fmt(kop(l.sum / items[p.id]))} за шт. со скидкой вместо ${esc(p.price_text)})`
+              : items[p.id] > 1 ? ` (${esc(p.price_text)} за шт.)` : ''); })() : esc(p.price_text)}</small></div>
           <div class="ci-qty" role="group" aria-label="Количество">
             <button type="button" data-dec aria-label="Меньше">−</button>
             <input value="${items[p.id]}" inputmode="numeric" aria-label="Количество" data-qty>
