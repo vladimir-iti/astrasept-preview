@@ -2,7 +2,16 @@
 <html lang="ru" data-static data-base="/astrasept-preview/">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+// временные цветовые схемы (пункт «Цвета» в шапке): ?tema=emerald|cyan|turquoise|amber|bordeaux включает, ?tema=base — текущая; выбор помним в браузере
+(function () {
+  var d = document.documentElement, t = null, q = /[?&]tema=(\w+)/.exec(location.search);
+  try { t = localStorage.getItem('astra-theme'); } catch (e) {}
+  if (q) { t = q[1] === 'base' ? null : q[1]; try { t ? localStorage.setItem('astra-theme', t) : localStorage.removeItem('astra-theme'); } catch (e) {} }
+  if (t && /^(emerald|cyan|turquoise|amber|bordeaux)$/.test(t)) d.setAttribute('data-theme', t);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Сушилка для рук BXG-JET-3500D UV — купить, цена с НДС | Астра</title>
 <meta name="description" content="Сушилка для рук BXG-JET-3500D UV. Цена 999,99 ₽. Высокоскоростная сушилка для рук мощностью 700 Вт. Сушит руки за 5-7 сек, скорость воздушного потока — до 100…"><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://vladimir-iti.github.io/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-3500d-uv/"><meta property="og:type" content="website">
@@ -16,6 +25,7 @@
 <link rel="preload" href="/astrasept-preview/assets/fonts/golos-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/astrasept-preview/assets/fonts/montserrat-700.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="/astrasept-preview/assets/site.css?v=1796141765">
+<link rel="stylesheet" href="/astrasept-preview/assets/themes.css?v=1796206686">
 <script src="/astrasept-preview/assets/site.js?v=1796142075" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Сушилка для рук BXG-JET-3500D UV","url":"https://vladimir-iti.github.io/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-3500d-uv/","description":"Высокоскоростная сушилка для рук мощностью 700 Вт. Сушит руки за 5-7 сек, скорость воздушного потока — до 100 м/с. Включается автоматически, без кнопок. Корпус: нерж.сталь+окраш, черный. Есть УФ-стерилизация, HEPA-фильтр, антибактериальное покрытие. Уровень шума — 65 Дб. Подходит для санузлов офисов, кафе, клиник и производственных помещений. Цена указана с НДС.","image":["https://vladimir-iti.github.io/astrasept-preview/media/p/12/sushilka-dlya-ruk-bxg-jet-3500d-uv-3ee2e5815d-1200.jpg"],"brand":{"@type":"Brand","name":"BXG"},"sku":"BXG-JET-3500D UV","offers":{"@type":"Offer","price":"999.99","priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://vladimir-iti.github.io/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-3500d-uv/","seller":{"@type":"Organization","name":"Астра"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://vladimir-iti.github.io/astrasept-preview/"},{"@type":"ListItem","position":2,"name":"Каталог","item":"https://vladimir-iti.github.io/astrasept-preview/catalog/"},{"@type":"ListItem","position":3,"name":"Сушилки и фены","item":"https://vladimir-iti.github.io/astrasept-preview/sushilki-dlya-ruk/"},{"@type":"ListItem","position":4,"name":"Высокоскоростные сушилки","item":"https://vladimir-iti.github.io/astrasept-preview/sushilki-dlya-ruk/vysokoskorostnye/"},{"@type":"ListItem","position":5,"name":"Сушилка для рук BXG-JET-3500D UV","item":"https://vladimir-iti.github.io/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-3500d-uv/"}]}</script>
@@ -44,7 +54,7 @@
       <nav class="menu" id="menu" data-menu hidden aria-label="Разделы каталога">
         <div class="dd">
           <ul class="dd-list dd-l1"><li class="dd-item has-kids"><a class="dd-link" href="/astrasept-preview/sushilki-dlya-ruk/"><span class="dd-num">01</span><span class="dd-name">Сушилки и фены</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><ul class="dd-list dd-l2"><li class="dd-item"><a class="dd-link" href="/astrasept-preview/sushilki-dlya-ruk/vysokoskorostnye/"><span class="dd-name">Высокоскоростные сушилки</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul></li><li class="dd-item has-kids"><a class="dd-link" href="/astrasept-preview/dispensery/"><span class="dd-num">02</span><span class="dd-name">Диспенсеры и дозаторы</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><ul class="dd-list dd-l2"><li class="dd-item"><a class="dd-link" href="/astrasept-preview/dispensery/dispensery-tualetnoy-bumagi/"><span class="dd-name">Для туалетной бумаги</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li class="dd-item"><a class="dd-link" href="/astrasept-preview/dispensery/dispensery-listovyh-polotenec/"><span class="dd-name">Для бумажных полотенец</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li class="dd-item"><a class="dd-link" href="/astrasept-preview/dozatory-mylo-pena-antiseptik/"><span class="dd-name">Дозаторы для мыла и антисептика</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul></li><li class="dd-item has-kids"><a class="dd-link" href="/astrasept-preview/vedra-urny-korziny/"><span class="dd-num">03</span><span class="dd-name">Урны и мешки для мусора</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><ul class="dd-list dd-l2"><li class="dd-item"><a class="dd-link" href="/astrasept-preview/vedra-urny-korziny/meshki-dlya-musora/"><span class="dd-name">Мешки для мусора</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul></li><li class="dd-item has-kids"><a class="dd-link" href="/astrasept-preview/osnashchenie-sanuzlov/"><span class="dd-num">04</span><span class="dd-name">Оснащение санузлов</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><ul class="dd-list dd-l2"><li class="dd-item"><a class="dd-link" href="/astrasept-preview/osnashchenie-sanuzlov/ershiki-dlya-unitaza/"><span class="dd-name">Ёршики и аксессуары</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul></li><li class="dd-item has-kids"><a class="dd-link" href="/astrasept-preview/bumazhnaya-produkciya/"><span class="dd-num">05</span><span class="dd-name">Бумага и салфетки</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><ul class="dd-list dd-l2"><li class="dd-item"><a class="dd-link" href="/astrasept-preview/bumazhnaya-produkciya/tualetnaya-bumaga/"><span class="dd-name">Туалетная бумага</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul></li><li class="dd-item has-kids"><a class="dd-link" href="/astrasept-preview/mylo-i-antiseptiki/"><span class="dd-num">06</span><span class="dd-name">Мыло и антисептики</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><ul class="dd-list dd-l2"><li class="dd-item"><a class="dd-link" href="/astrasept-preview/mylo-i-antiseptiki/zhidkoe-mylo/"><span class="dd-name">Жидкое мыло</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul></li><li class="dd-item"><a class="dd-link" href="/astrasept-preview/professionalnaya-himiya/"><span class="dd-num">07</span><span class="dd-name">Химия и средства для стирки</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li class="dd-item has-kids"><a class="dd-link" href="/astrasept-preview/uborochnoe-oborudovanie/"><span class="dd-num">08</span><span class="dd-name">Уборочный инвентарь</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><ul class="dd-list dd-l2"><li class="dd-item"><a class="dd-link" href="/astrasept-preview/uborochnoe-oborudovanie/uborochnye-telezhki/"><span class="dd-name">Тележки и вёдра</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul></li><li class="dd-item"><a class="dd-link" href="/astrasept-preview/sredstva-individualnoy-zaschity/"><span class="dd-num">09</span><span class="dd-name">Перчатки и спецодежда</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li class="dd-item has-kids"><a class="dd-link" href="/astrasept-preview/horeca/"><span class="dd-num">10</span><span class="dd-name">Для кухни и общепита</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><ul class="dd-list dd-l2"><li class="dd-item"><a class="dd-link" href="/astrasept-preview/odnorazovaya-posuda/"><span class="dd-name">Одноразовая посуда</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul></li><li class="dd-item"><a class="dd-link" href="/astrasept-preview/mebel/"><span class="dd-num">11</span><span class="dd-name">Мебель и хозтовары</span><svg class="dd-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul>          <a class="dd-all" href="/astrasept-preview/catalog/">Весь каталог<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-          <div class="menu-info"><a href="/astrasept-preview/dostavka/">Доставка</a><a href="/astrasept-preview/oplata/">Оплата</a><a href="/astrasept-preview/o-kompanii/">О компании</a><a href="/astrasept-preview/kontakty/">Контакты</a></div>
+          <div class="menu-info"><a href="/astrasept-preview/dostavka/">Доставка</a><a href="/astrasept-preview/oplata/">Оплата</a><a href="/astrasept-preview/o-kompanii/">О компании</a><a href="/astrasept-preview/kontakty/">Контакты</a><a href="/astrasept-preview/?tema=base" data-theme-set="base">Цвета: Текущая</a><a href="/astrasept-preview/?tema=emerald" data-theme-set="emerald">Цвета: Изумруд</a><a href="/astrasept-preview/?tema=cyan" data-theme-set="cyan">Цвета: Циан</a><a href="/astrasept-preview/?tema=turquoise" data-theme-set="turquoise">Цвета: Бирюза</a><a href="/astrasept-preview/?tema=amber" data-theme-set="amber">Цвета: Янтарь</a><a href="/astrasept-preview/?tema=bordeaux" data-theme-set="bordeaux">Цвета: Бордо</a></div>
         </div>
       </nav>
     </div>
@@ -53,7 +63,42 @@
               <a href="/astrasept-preview/oplata/">Оплата</a>
               <a href="/astrasept-preview/o-kompanii/">О компании</a>
               <a href="/astrasept-preview/kontakty/">Контакты</a>
-          </nav>
+            <div class="tm" data-tm>
+  <button class="tm-btn" type="button" aria-expanded="false" aria-controls="tm-list">Цвета<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tm-list" id="tm-list">
+          <a href="/astrasept-preview/?tema=base" data-theme-set="base"><span class="tm-sw" aria-hidden="true"><i style="background: #1149A3"></i><i style="background: #8DE4D3"></i></span>Текущая</a>
+          <a href="/astrasept-preview/?tema=emerald" data-theme-set="emerald"><span class="tm-sw" aria-hidden="true"><i style="background: #075E4C"></i><i style="background: #B8892B"></i></span>Изумруд</a>
+          <a href="/astrasept-preview/?tema=cyan" data-theme-set="cyan"><span class="tm-sw" aria-hidden="true"><i style="background: #00677F"></i><i style="background: #E07A3F"></i></span>Циан</a>
+          <a href="/astrasept-preview/?tema=turquoise" data-theme-set="turquoise"><span class="tm-sw" aria-hidden="true"><i style="background: #0E7C74"></i><i style="background: #C8414F"></i></span>Бирюза</a>
+          <a href="/astrasept-preview/?tema=amber" data-theme-set="amber"><span class="tm-sw" aria-hidden="true"><i style="background: #9C5A00"></i><i style="background: #1F4E6B"></i></span>Янтарь</a>
+          <a href="/astrasept-preview/?tema=bordeaux" data-theme-set="bordeaux"><span class="tm-sw" aria-hidden="true"><i style="background: #6B1D2A"></i><i style="background: #B39257"></i></span>Бордо</a>
+      </div>
+</div>
+<script>
+(function () {
+  var d = document.documentElement, tm = document.querySelector('[data-tm]'), btn = tm.querySelector('.tm-btn');
+  function open(on) { tm.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  function mark() {
+    var t = d.getAttribute('data-theme') || 'base';
+    document.querySelectorAll('[data-theme-set]').forEach(function (a) { a.setAttribute('aria-current', a.dataset.themeSet === t ? 'true' : 'false'); });
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); open(!tm.classList.contains('open')); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-theme-set]');
+    if (a) {   // схема меняется на месте, без перехода
+      e.preventDefault();
+      var t = a.dataset.themeSet;
+      t === 'base' ? d.removeAttribute('data-theme') : d.setAttribute('data-theme', t);
+      try { t === 'base' ? localStorage.removeItem('astra-theme') : localStorage.setItem('astra-theme', t); } catch (err) {}
+      mark();
+    }
+    if (!tm.contains(e.target) || a) open(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+  mark();
+})();
+</script>
+    </nav>
     <form class="search" action="/astrasept-preview/search/" method="get" role="search">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input type="search" name="q" value="" placeholder="Поиск по каталогу" aria-label="Поиск по каталогу" maxlength="100">
@@ -117,33 +162,6 @@
   <h2 id="h-rel">Похожие товары</h2>
   <div class="grid">
     <article class="card">
-  <a class="card-img" href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5500c/" tabindex="-1" aria-hidden="true">
-        <picture><source type="image/webp" srcset="/astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-400.webp 400w, /astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-800.webp 800w, /astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-1200.webp 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw"><img src="/astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-800.jpg" srcset="/astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-400.jpg 400w, /astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-800.jpg 800w, /astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-1200.jpg 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw" alt="Сушилка для рук BXG-JET-5500C" width="800" height="800" loading="lazy" decoding="async"></picture>      </a>
-  <h3 class="card-name"><a href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5500c/">Сушилка для рук BXG-JET-5500C</a></h3>
-  <div class="card-foot">
-          <span class="price">999,99 ₽</span>
-        <button class="add" type="button" data-add="7" aria-label="Добавить в корзину: Сушилка для рук BXG-JET-5500C">В корзину</button>
-  </div>
-</article>
-<article class="card">
-  <a class="card-img" href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5300ac/" tabindex="-1" aria-hidden="true">
-    <span class="vol card-vol">−5% от 10 шт.</span>    <picture><source type="image/webp" srcset="/astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-400.webp 400w, /astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-800.webp 800w, /astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-1200.webp 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw"><img src="/astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-800.jpg" srcset="/astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-400.jpg 400w, /astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-800.jpg 800w, /astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-1200.jpg 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw" alt="Сушилка для рук BXG-JET-5300AC" width="800" height="800" loading="lazy" decoding="async"></picture>      </a>
-  <h3 class="card-name"><a href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5300ac/">Сушилка для рук BXG-JET-5300AC</a></h3>
-  <div class="card-foot">
-          <span class="price">999,99 ₽</span>
-        <button class="add" type="button" data-add="5" aria-label="Добавить в корзину: Сушилка для рук BXG-JET-5300AC">В корзину</button>
-  </div>
-</article>
-<article class="card">
-  <a class="card-img" href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5500/" tabindex="-1" aria-hidden="true">
-        <picture><source type="image/webp" srcset="/astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-400.webp 400w, /astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-800.webp 800w, /astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-1200.webp 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw"><img src="/astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-800.jpg" srcset="/astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-400.jpg 400w, /astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-800.jpg 800w, /astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-1200.jpg 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw" alt="Сушилка для рук BXG-JET-5500" width="800" height="800" loading="lazy" decoding="async"></picture>      </a>
-  <h3 class="card-name"><a href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5500/">Сушилка для рук BXG-JET-5500</a></h3>
-  <div class="card-foot">
-          <span class="price">999,99 ₽</span>
-        <button class="add" type="button" data-add="10" aria-label="Добавить в корзину: Сушилка для рук BXG-JET-5500">В корзину</button>
-  </div>
-</article>
-<article class="card">
   <a class="card-img" href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-3000d/" tabindex="-1" aria-hidden="true">
         <picture><source type="image/webp" srcset="/astrasept-preview/media/p/6/sushilka-dlya-ruk-bxg-jet-3000d-eaa9c15acb-400.webp 400w, /astrasept-preview/media/p/6/sushilka-dlya-ruk-bxg-jet-3000d-eaa9c15acb-800.webp 800w, /astrasept-preview/media/p/6/sushilka-dlya-ruk-bxg-jet-3000d-eaa9c15acb-1200.webp 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw"><img src="/astrasept-preview/media/p/6/sushilka-dlya-ruk-bxg-jet-3000d-eaa9c15acb-800.jpg" srcset="/astrasept-preview/media/p/6/sushilka-dlya-ruk-bxg-jet-3000d-eaa9c15acb-400.jpg 400w, /astrasept-preview/media/p/6/sushilka-dlya-ruk-bxg-jet-3000d-eaa9c15acb-800.jpg 800w, /astrasept-preview/media/p/6/sushilka-dlya-ruk-bxg-jet-3000d-eaa9c15acb-1200.jpg 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw" alt="Сушилка для рук BXG-JET-3000D" width="800" height="800" loading="lazy" decoding="async"></picture>      </a>
   <h3 class="card-name"><a href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-3000d/">Сушилка для рук BXG-JET-3000D</a></h3>
@@ -168,6 +186,33 @@
   <div class="card-foot">
           <span class="price">999,99 ₽</span>
         <button class="add" type="button" data-add="9" aria-label="Добавить в корзину: Сушилка для рук BXG-JET-7100">В корзину</button>
+  </div>
+</article>
+<article class="card">
+  <a class="card-img" href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5300ac/" tabindex="-1" aria-hidden="true">
+    <span class="vol card-vol">−5% от 10 шт.</span>    <picture><source type="image/webp" srcset="/astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-400.webp 400w, /astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-800.webp 800w, /astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-1200.webp 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw"><img src="/astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-800.jpg" srcset="/astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-400.jpg 400w, /astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-800.jpg 800w, /astrasept-preview/media/p/5/sushilka-dlya-ruk-bxg-jet-5300ac-d56cb9bbce-1200.jpg 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw" alt="Сушилка для рук BXG-JET-5300AC" width="800" height="800" loading="lazy" decoding="async"></picture>      </a>
+  <h3 class="card-name"><a href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5300ac/">Сушилка для рук BXG-JET-5300AC</a></h3>
+  <div class="card-foot">
+          <span class="price">999,99 ₽</span>
+        <button class="add" type="button" data-add="5" aria-label="Добавить в корзину: Сушилка для рук BXG-JET-5300AC">В корзину</button>
+  </div>
+</article>
+<article class="card">
+  <a class="card-img" href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5500c/" tabindex="-1" aria-hidden="true">
+        <picture><source type="image/webp" srcset="/astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-400.webp 400w, /astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-800.webp 800w, /astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-1200.webp 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw"><img src="/astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-800.jpg" srcset="/astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-400.jpg 400w, /astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-800.jpg 800w, /astrasept-preview/media/p/7/sushilka-dlya-ruk-bxg-jet-5500c-a353146151-1200.jpg 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw" alt="Сушилка для рук BXG-JET-5500C" width="800" height="800" loading="lazy" decoding="async"></picture>      </a>
+  <h3 class="card-name"><a href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5500c/">Сушилка для рук BXG-JET-5500C</a></h3>
+  <div class="card-foot">
+          <span class="price">999,99 ₽</span>
+        <button class="add" type="button" data-add="7" aria-label="Добавить в корзину: Сушилка для рук BXG-JET-5500C">В корзину</button>
+  </div>
+</article>
+<article class="card">
+  <a class="card-img" href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5500/" tabindex="-1" aria-hidden="true">
+        <picture><source type="image/webp" srcset="/astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-400.webp 400w, /astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-800.webp 800w, /astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-1200.webp 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw"><img src="/astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-800.jpg" srcset="/astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-400.jpg 400w, /astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-800.jpg 800w, /astrasept-preview/media/p/10/sushilka-dlya-ruk-bxg-jet-5500-d989b97e8b-1200.jpg 1200w" sizes="(min-width: 1100px) 260px, (min-width: 700px) 30vw, 46vw" alt="Сушилка для рук BXG-JET-5500" width="800" height="800" loading="lazy" decoding="async"></picture>      </a>
+  <h3 class="card-name"><a href="/astrasept-preview/product/sushilka-dlya-ruk-bxg-jet-5500/">Сушилка для рук BXG-JET-5500</a></h3>
+  <div class="card-foot">
+          <span class="price">999,99 ₽</span>
+        <button class="add" type="button" data-add="10" aria-label="Добавить в корзину: Сушилка для рук BXG-JET-5500">В корзину</button>
   </div>
 </article>
   </div>
