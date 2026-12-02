@@ -511,6 +511,10 @@ h1, h2 { font-family: var(--display); }
 .msg-max { background: linear-gradient(135deg, #3E8BFF, #8B3DFF); }
 @media (min-width: 560px) { .sub-phone:first-child { display: inline; } }
 @media (min-width: 900px) { .sub-phone { display: inline; } }
+/* почта в верхней строке — только на десктопе */
+.sub-mail { display: none; font-weight: 600; text-decoration: none; margin-right: 10px; }
+.sub-mail:hover { color: var(--brand); }
+@media (min-width: 900px) { .sub-mail { display: inline; } }
 .msgs { display: flex; flex-wrap: wrap; gap: 10px; }
 .msg-named { width: auto; height: auto; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 10px; display: inline-flex; align-items: center;
   font-weight: 600; text-decoration: none; }
