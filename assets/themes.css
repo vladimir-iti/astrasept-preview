@@ -191,52 +191,52 @@ html[data-theme="amber"] .sc-locker, html[data-theme="bordeaux"] .sc-hotel { dis
 .head-links .tm-list a::after { display: none; }
 .head-links .tm-list a[aria-current="true"]::after { display: inline; position: static; content: "✓"; height: auto; background: none; transform: none; color: var(--brand); }
 
-/* ── скругления меньше — строже (собрано из site.css: 20–16px → 6px, 14px → 5px, 12–10px → 4px, 8–6px → 3px) ── */
-html[data-theme] { --r: 4px; }
+/* ── скругления меньше — строже; режим data-strict: у всех новых схем и у «Текущей строгой» (собрано из site.css: 20–16px → 6px, 14px → 5px, 12–10px → 4px, 8–6px → 3px) ── */
+html[data-strict] { --r: 4px; }
 /* иконки мессенджеров — скругление как в основном варианте (их не трогаем) */
-html[data-theme] .cat-btn { border-radius: 4px; }
-html[data-theme] .search input { border-radius: 4px; }
-html[data-theme] .cart-count { border-radius: 4px; }
-html[data-theme] .btn { border-radius: 4px; }
-html[data-theme] .hero-tile { border-radius: 6px; }
-html[data-theme] .sec { border-radius: 6px; }
-html[data-theme] .sec-pic { border-radius: 4px; }
-html[data-theme] /* ценник: градиент мята → голубой, html[data-theme] без «дырки» */
+html[data-strict] .cat-btn { border-radius: 4px; }
+html[data-strict] .search input { border-radius: 4px; }
+html[data-strict] .cart-count { border-radius: 4px; }
+html[data-strict] .btn { border-radius: 4px; }
+html[data-strict] .hero-tile { border-radius: 6px; }
+html[data-strict] .sec { border-radius: 6px; }
+html[data-strict] .sec-pic { border-radius: 4px; }
+html[data-strict] /* ценник: градиент мята → голубой, html[data-strict] без «дырки» */
 .price { border-radius: 3px; }
-html[data-theme] .price-big { border-radius: 5px; }
-html[data-theme] .add { border-radius: 3px; }
-html[data-theme] .step { border-radius: 3px; }
-html[data-theme] .buy-act .step { border-radius: 4px; }
-html[data-theme] .chips a { border-radius: 3px; }
-html[data-theme] .cat-card { border-radius: 4px; }
-html[data-theme] .cat-tile { border-radius: 3px; }
-html[data-theme] .cat-subs a { border-radius: 3px; }
-html[data-theme] .gal-arrow { border-radius: 4px; }
-html[data-theme] .buy-act .add { border-radius: 4px; }
-html[data-theme] .terms > div { border-radius: 6px; }
-html[data-theme] .term-ico { border-radius: 5px; }
-html[data-theme] .lead { border-radius: 4px; }
-html[data-theme] .lead-done { border-radius: 4px; }
-html[data-theme] /* липкая корзина на телефоне */
+html[data-strict] .price-big { border-radius: 5px; }
+html[data-strict] .add { border-radius: 3px; }
+html[data-strict] .step { border-radius: 3px; }
+html[data-strict] .buy-act .step { border-radius: 4px; }
+html[data-strict] .chips a { border-radius: 3px; }
+html[data-strict] .cat-card { border-radius: 4px; }
+html[data-strict] .cat-tile { border-radius: 3px; }
+html[data-strict] .cat-subs a { border-radius: 3px; }
+html[data-strict] .gal-arrow { border-radius: 4px; }
+html[data-strict] .buy-act .add { border-radius: 4px; }
+html[data-strict] .terms > div { border-radius: 6px; }
+html[data-strict] .term-ico { border-radius: 5px; }
+html[data-strict] .lead { border-radius: 4px; }
+html[data-strict] .lead-done { border-radius: 4px; }
+html[data-strict] /* липкая корзина на телефоне */
 .cart-bar { border-radius: 5px; }
-html[data-theme] .cart-bar b { border-radius: 4px; }
-html[data-theme] .vol { border-radius: 3px; }
-html[data-theme] .clients > * { border-radius: 5px; }
-html[data-theme] .hero-tile:not(.hero-tile-1) { border-radius: 5px; }
-html[data-theme] /* согласие с cookie: плашка внизу, html[data-theme] один раз; на телефоне — над полосой корзины */
+html[data-strict] .cart-bar b { border-radius: 4px; }
+html[data-strict] .vol { border-radius: 3px; }
+html[data-strict] .clients > * { border-radius: 5px; }
+html[data-strict] .hero-tile:not(.hero-tile-1) { border-radius: 5px; }
+html[data-strict] /* согласие с cookie: плашка внизу, html[data-strict] один раз; на телефоне — над полосой корзины */
 .cookie { border-radius: 5px; }
-html[data-theme] .page-facts li { border-radius: 4px; }
-html[data-theme] .tile { border-radius: 6px; }
-html[data-theme] .tile-ico { border-radius: 5px; }
-html[data-theme] .steps li { border-radius: 6px; }
-html[data-theme] .steps li::before { border-radius: 4px; }
-html[data-theme] .chip-list li { border-radius: 4px; }
-html[data-theme] .chip-list-lg a { border-radius: 4px; }
-html[data-theme] .note { border-radius: 6px; }
-html[data-theme] .req-card { border-radius: 6px; }
-html[data-theme] .ask-band { border-radius: 6px; }
-html[data-theme] .dd-link { border-radius: 3px; }
-html[data-theme] .dd-all { border-radius: 3px; }
-html[data-theme] .menu { border-radius: 3px; }
-html[data-theme] /* подуровень: панель справа от пункта, html[data-theme] тот же вид */
-  .dd-l2, html[data-theme] .dd-l3, html[data-theme] .dd-l4 { border-radius: 3px; }
+html[data-strict] .page-facts li { border-radius: 4px; }
+html[data-strict] .tile { border-radius: 6px; }
+html[data-strict] .tile-ico { border-radius: 5px; }
+html[data-strict] .steps li { border-radius: 6px; }
+html[data-strict] .steps li::before { border-radius: 4px; }
+html[data-strict] .chip-list li { border-radius: 4px; }
+html[data-strict] .chip-list-lg a { border-radius: 4px; }
+html[data-strict] .note { border-radius: 6px; }
+html[data-strict] .req-card { border-radius: 6px; }
+html[data-strict] .ask-band { border-radius: 6px; }
+html[data-strict] .dd-link { border-radius: 3px; }
+html[data-strict] .dd-all { border-radius: 3px; }
+html[data-strict] .menu { border-radius: 3px; }
+html[data-strict] /* подуровень: панель справа от пункта, html[data-strict] тот же вид */
+  .dd-l2, html[data-strict] .dd-l3, html[data-strict] .dd-l4 { border-radius: 3px; }
