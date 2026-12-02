@@ -838,3 +838,8 @@ html .dd-link { border-radius: 3px; }
 html .dd-all { border-radius: 3px; }
 html .menu { border-radius: 3px; }
 html .dd-l2, html .dd-l3, html .dd-l4 { border-radius: 3px; }
+
+/* счётчик «в корзине» на карточке и в товаре — синий, как кнопка; число — на плашке как у счётчика корзины в шапке */
+.add.in, .buy-act .add.in { border-color: var(--brand); background: var(--brand); }
+.step { border-color: var(--brand); background: var(--brand); }
+.step-n input { background: var(--violet); color: #fff; font-weight: 700; border-radius: 4px; }
