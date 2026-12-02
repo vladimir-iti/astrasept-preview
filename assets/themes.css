@@ -46,22 +46,26 @@ html[data-theme="bordeaux"] {
 }
 
 /* ── акцентный цвет схемы (--accent): скидки и счётчик корзины (через --violet), подчёркивание пунктов шапки,
-   номера разделов в меню, отметки преимуществ, точки в служебной строке, линия над подвалом, один предмет в сцене ── */
+   номера разделов в меню, отметки преимуществ, точки в служебной строке, линия над подвалом, ── */
 html[data-theme] .head-links a::after { background: var(--accent); }
 html[data-theme] .dd-num { color: var(--accent); }
 html[data-theme] .perks span::before { background: var(--accent); }
 html[data-theme] .hero-facts li::before { background-color: color-mix(in srgb, var(--accent) 28%, #fff); }
 html[data-theme] .tm-list a[aria-current="true"]::after, html[data-theme] .head-links .tm-list a[aria-current="true"]::after { color: var(--accent); }
 html[data-theme] .foot::before { background: linear-gradient(90deg, var(--brand) 0 70%, var(--accent) 70%); }
-.sc .mt-acc { --c: var(--accent); }
-html[data-theme] .sc .mt-acc { --c: var(--accent); }
 
 /* ── места, где в site.css цвет прописан явно ── */
 html[data-theme] .head.scrolled { box-shadow: 0 6px 24px rgba(var(--sh), .08); }
 html[data-theme] .btn:hover { box-shadow: 0 8px 20px rgba(var(--sh), .25); }
 html[data-theme] .btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--sky), 0 8px 20px rgba(var(--sh), .12); }
 html[data-theme] .sec:hover, html[data-theme] .dd-all:hover { background: var(--tint); }
-html[data-theme] .sec-all:hover { background: var(--grad-brand); }   /* «Весь каталог» остаётся тёмной, иначе белый текст пропадает */
+html[data-theme] .sec-all:hover { background: var(--grad-brand); }
+/* карточки разделов: рамка вокруг фото тоньше (8 px вместо 12); при наведении она — градиент схемы, название белое (во всех новых вариантах) */
+html[data-strict] .sec:not(.sec-all) { padding: 12px 8px 8px; }
+@media (hover: hover) {
+  html[data-strict] .sec:not(.sec-all):hover { background: var(--grad-brand); color: #fff; }   /* градиент как у «Весь каталог» */
+  html[data-strict] .sec { transition: transform .3s var(--ease), background .25s, color .25s, box-shadow .3s; }
+}   /* «Весь каталог» остаётся тёмной, иначе белый текст пропадает */
 html[data-theme] .sec-all .sec-count, html[data-theme] .chips a[aria-current] small,
 html[data-theme] .cat-subs a:hover small { color: rgba(255, 255, 255, .78); }
 html[data-theme] .card:hover .card-img { box-shadow: 0 12px 26px rgba(var(--sh), .16); }
@@ -88,88 +92,10 @@ html[data-theme] .foot a:hover { color: var(--brand); }
 html[data-theme] .foot h2 { color: var(--ink); }
 html[data-theme] .foot-copy { border-top-color: var(--foot-line); color: var(--muted); }
 
-/* ── первый экран: капля скрыта; справа нарисованное помещение на всю высоту (scripts/brand/hero_scenes.py) ──
-   Изумруд — коридор и уборочная тележка; Циан — уборная; Бирюза — кухня; Янтарь — раздевалка; Бордо — ванная отеля */
-html[data-strict] .hero-art { display: none; }
-html[data-strict] .hero::before, html[data-strict] .hero::after { display: none; }
-html[data-strict] .hero { background: var(--paper); }
-@media (min-width: 900px) { html[data-strict] .hero-in { min-height: 560px; grid-template-columns: minmax(0, 560px); } }
-.hfx { display: none; position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; width: 67%; pointer-events: none;   /* сцена — две трети ширины */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
-html[data-strict] .hfx { display: block; }
-.sc { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
-html[data-theme="emerald"] .sc-corridor, html[data-theme="cyan"] .sc-washroom, html[data-theme="turquoise"] .sc-kitchen,
-html[data-theme="amber"] .sc-locker, html[data-theme="bordeaux"] .sc-hotel,
-html[data-strict]:not([data-theme]) .sc-clinic { display: block; }
+/* ── первый экран: у всех вариантов капля, как в основном (цвета капли и пятен фона — из палитры схемы).
+   Нарисованные помещения (scripts/brand/hero_scenes.py) убраны 02.12.2026 — см. историю git ── */
 html[data-strict]:not([data-theme]) { --accent: var(--violet); }   /* «Текущая строгая»: акцент — фиолетовый заказчика */
-@media (max-width: 899px) {
-  .hfx { top: auto; left: 0; width: 100%; height: 300px; -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%); mask-image: linear-gradient(180deg, transparent, #000 35%); }
-  html[data-strict] .hero-in { padding-bottom: 260px; }
-}
 
-/* помещения: плоскости комнаты, линии плитки, материалы (лицевая грань — цвет, верх светлее, бок темнее) */
-.sc .r-floor { fill: color-mix(in srgb, var(--tint) 55%, #fff); }
-.sc .r-ceil { fill: #fff; }
-.sc .r-wallL { fill: color-mix(in srgb, var(--tint) 35%, #fff); }
-.sc .r-wallR { fill: color-mix(in srgb, var(--tint) 75%, #fff); }
-.sc .r-back { fill: color-mix(in srgb, var(--tint) 20%, #fff); }
-.sc .r-ln { stroke: color-mix(in srgb, var(--brand) 16%, transparent); stroke-width: .8; }
-.sc .r-ln2 { stroke: color-mix(in srgb, var(--brand) 30%, transparent); stroke-width: 1; }
-.sc .r-lamp { fill: #fff; stroke: color-mix(in srgb, var(--brand) 22%, transparent); stroke-width: .8; }
-.sc .r-refl { fill: #fff; opacity: .75; }
-.sc .r-light, .sc .r-window { fill: #fff; stroke: color-mix(in srgb, var(--brand) 30%, transparent); stroke-width: 1; }
-.sc .r-window { fill: color-mix(in srgb, var(--sky) 25%, #fff); }
-.sc .r-door { fill: color-mix(in srgb, var(--sky) 45%, #fff); stroke: color-mix(in srgb, var(--brand) 35%, transparent); stroke-width: 1; }
-.sc .r-handle { fill: var(--ink-2); }
-.sc .r-rail { fill: color-mix(in srgb, var(--brand) 55%, #fff); }
-.sc .r-mirror { fill: color-mix(in srgb, var(--sky) 18%, #fff); stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 1; }
-.sc .r-glass { fill: color-mix(in srgb, var(--sky) 22%, transparent); stroke: color-mix(in srgb, var(--brand) 45%, transparent); stroke-width: 1.2; }
-.sc .r-tileR { fill: color-mix(in srgb, var(--mint) 60%, #fff); stroke: color-mix(in srgb, var(--brand) 20%, transparent); }
-.sc .r-glow { fill: #fff; opacity: .5; }
-.sc [class*="mt-"] { stroke: color-mix(in srgb, var(--c) 60%, #000); stroke-width: .6; stroke-linejoin: round; }
-.sc .fc-front { fill: var(--c); }
-.sc .fc-top { fill: color-mix(in srgb, var(--c) 62%, #fff); }
-.sc .fc-bot { fill: color-mix(in srgb, var(--c) 85%, #000); }
-.sc .fc-side { fill: color-mix(in srgb, var(--c) 80%, #000); }
-.sc .mt-white { --c: #F7F8F8; } .sc .mt-dark { --c: var(--ink-2); } .sc .mt-brand { --c: var(--brand); }
-.sc .mt-brand2 { --c: color-mix(in srgb, var(--brand) 55%, #fff); } .sc .mt-sky { --c: var(--sky); } .sc .mt-mint { --c: var(--mint); }
-.sc .mt-steel { --c: #D9DEE1; } .sc .mt-steelL { --c: #EEF1F2; } .sc .mt-steelD { --c: #C5CCD0; }
-.sc .mt-wood { --c: #C89B6D; } .sc .mt-sign { --c: #F2C230; }
-.sc .sign { fill: #F2C230; stroke: #B88B10; stroke-width: 1; } .sc .sign-i { fill: none; stroke: #4A3A08; stroke-width: 1.6; }
-.sc .mop { stroke: var(--ink-2); stroke-width: 4; stroke-linecap: round; }
-.sc .wheel { fill: var(--ink); }
-.sc-cam { transform-origin: 52% 47%; animation: sc-dolly 24s ease-in-out infinite alternate; }
-@keyframes sc-dolly { to { transform: scale(1.05); } }
-
-/* абстрактнее: без контуров, один цвет схемы разной насыщенности, мягкий свет из глубины */
-.sc [class*="mt-"] { stroke: none; }
-.sc .mt-white { --c: color-mix(in srgb, var(--brand) 6%, #fff); }
-.sc .mt-steelL { --c: color-mix(in srgb, var(--brand) 9%, #fff); }
-.sc .mt-steel { --c: color-mix(in srgb, var(--brand) 15%, #fff); }
-.sc .mt-steelD { --c: color-mix(in srgb, var(--brand) 22%, #fff); }
-.sc .mt-mint { --c: color-mix(in srgb, var(--brand) 18%, #fff); }
-.sc .mt-wood { --c: color-mix(in srgb, var(--brand) 26%, #fff); }
-.sc .mt-sky { --c: color-mix(in srgb, var(--brand) 34%, #fff); }
-.sc .mt-brand2 { --c: color-mix(in srgb, var(--brand) 30%, #fff); }
-.sc .mt-brand { --c: color-mix(in srgb, var(--brand) 62%, #fff); }
-.sc .mt-dark { --c: color-mix(in srgb, var(--brand) 78%, #fff); }
-.sc .fc-top { fill: color-mix(in srgb, var(--c) 55%, #fff); }
-.sc .fc-side { fill: color-mix(in srgb, var(--c) 88%, var(--brand)); }
-.sc .r-ln { stroke: color-mix(in srgb, var(--brand) 8%, transparent); }
-.sc .r-ln2, .sc .r-lamp, .sc .r-door, .sc .r-mirror, .sc .r-window, .sc .r-light, .sc .r-tileR { stroke: none; }
-.sc .r-door { fill: color-mix(in srgb, var(--brand) 14%, #fff); }
-.sc .r-mirror, .sc .r-window { fill: color-mix(in srgb, var(--brand) 5%, #fff); }
-.sc .r-rail, .sc .r-handle { fill: color-mix(in srgb, var(--brand) 30%, #fff); }
-.sc .r-glass { fill: color-mix(in srgb, var(--brand) 8%, transparent); stroke: color-mix(in srgb, var(--brand) 18%, transparent); }
-.sc .sign { fill: var(--accent); stroke: none; } .sc .sign-i { display: none; }
-.sc .mop { stroke: color-mix(in srgb, var(--brand) 70%, #fff); stroke-width: 3; }
-.sc .wheel { fill: color-mix(in srgb, var(--brand) 80%, #fff); }
-/* свет из глубины и лёгкая дымка снизу — помещение растворяется */
-.hfx::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(38% 46% at 56% 46%, rgba(255, 255, 255, .85), transparent 70%),
-              linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--paper) 75%, transparent) 100%); }
-
-@media (prefers-reduced-motion: reduce) { .hfx * { animation: none !important; } }
 
 /* ── пункт «Цвета» в шапке: список схем выпадает под ним ── */
 .tm { position: relative; }
@@ -200,11 +126,9 @@ html[data-strict] .cat-btn { border-radius: 4px; }
 html[data-strict] .search input { border-radius: 4px; }
 html[data-strict] .cart-count { border-radius: 4px; }
 html[data-strict] .btn { border-radius: 4px; }
-html[data-strict] .hero-tile { border-radius: 6px; }
 html[data-strict] .sec { border-radius: 6px; }
 html[data-strict] .sec-pic { border-radius: 4px; }
-html[data-strict] /* ценник: градиент мята → голубой, html[data-strict] без «дырки» */
-.price { border-radius: 3px; }
+html[data-strict] .price { border-radius: 3px; }
 html[data-strict] .price-big { border-radius: 5px; }
 html[data-strict] .add { border-radius: 3px; }
 html[data-strict] .step { border-radius: 3px; }
@@ -219,14 +143,11 @@ html[data-strict] .terms > div { border-radius: 6px; }
 html[data-strict] .term-ico { border-radius: 5px; }
 html[data-strict] .lead { border-radius: 4px; }
 html[data-strict] .lead-done { border-radius: 4px; }
-html[data-strict] /* липкая корзина на телефоне */
-.cart-bar { border-radius: 5px; }
+html[data-strict] .cart-bar { border-radius: 5px; }
 html[data-strict] .cart-bar b { border-radius: 4px; }
 html[data-strict] .vol { border-radius: 3px; }
 html[data-strict] .clients > * { border-radius: 5px; }
-html[data-strict] .hero-tile:not(.hero-tile-1) { border-radius: 5px; }
-html[data-strict] /* согласие с cookie: плашка внизу, html[data-strict] один раз; на телефоне — над полосой корзины */
-.cookie { border-radius: 5px; }
+html[data-strict] .cookie { border-radius: 5px; }
 html[data-strict] .page-facts li { border-radius: 4px; }
 html[data-strict] .tile { border-radius: 6px; }
 html[data-strict] .tile-ico { border-radius: 5px; }
@@ -240,5 +161,4 @@ html[data-strict] .ask-band { border-radius: 6px; }
 html[data-strict] .dd-link { border-radius: 3px; }
 html[data-strict] .dd-all { border-radius: 3px; }
 html[data-strict] .menu { border-radius: 3px; }
-html[data-strict] /* подуровень: панель справа от пункта, html[data-strict] тот же вид */
-  .dd-l2, html[data-strict] .dd-l3, html[data-strict] .dd-l4 { border-radius: 3px; }
+html[data-strict] .dd-l2, html[data-strict] .dd-l3, html[data-strict] .dd-l4 { border-radius: 3px; }
