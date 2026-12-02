@@ -843,3 +843,8 @@ html .dd-l2, html .dd-l3, html .dd-l4 { border-radius: 3px; }
 .add.in, .buy-act .add.in { border-color: var(--brand); background: var(--brand); }
 .step { border-color: var(--brand); background: var(--brand); }
 .step-n input { background: var(--violet); color: #fff; font-weight: 700; border-radius: 4px; }
+
+/* корзина: метка скидки за объём у позиции */
+.ci-vol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 4px 0 2px; font-size: .82rem; }
+.ci-vol em { font-style: normal; color: var(--muted); }
+.ci-vol em.on { color: var(--violet); font-weight: 600; }
