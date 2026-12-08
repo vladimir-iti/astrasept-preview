@@ -26,13 +26,16 @@
   // ── Шапка: тень после прокрутки ──
   const head = $('[data-head]');
   if (head) {
-    // вторая строка прячется при прокрутке вниз и возвращается при прокрутке вверх
+    // верхняя строка прячется при прокрутке вниз и возвращается при прокрутке вверх;
+    // на главной — только когда первый экран целиком ушёл под шапку
+    const hero = $('.hero');
+    const tuckFrom = () => hero ? hero.offsetTop + hero.offsetHeight - head.offsetHeight : 120;
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
       head.classList.toggle('scrolled', y > 8);
       if (Math.abs(y - lastY) > 6) {
-        head.classList.toggle('tuck', y > lastY && y > 120 && !$('[data-menu]:not([hidden])'));
+        head.classList.toggle('tuck', y > lastY && y > tuckFrom() && !$('[data-menu]:not([hidden])'));
         lastY = y;
       }
     };
