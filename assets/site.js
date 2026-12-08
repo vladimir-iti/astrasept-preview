@@ -498,7 +498,9 @@
     };
     tabs.forEach((el, k) => el.addEventListener('click', () => go(k)));
     ind.addEventListener('animationend', (e) => { if (e.animationName === 'ind-fill') go(cur + 1); });
-    load(slides[1]);
+    // второе фото подгружаем после полной загрузки страницы, чтобы оно не мешало первому экрану
+    const warm = () => setTimeout(() => load(slides[1]), 1200);
+    if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ind.classList.add('auto');
   }
 
