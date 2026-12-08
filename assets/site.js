@@ -465,6 +465,40 @@
     });
   }
 
+  // ── Первый экран: отрасли. Смену ведёт полоска времени на активной вкладке (CSS-анимация): закончилась — следующая.
+  // Наведение и фокус ставят анимацию на паузу; при «меньше движения» автосмены нет, только по нажатию.
+  // высота шапки — в CSS: первый экран главной занимает ровно остаток окна
+  const topBar = $('.head');
+  if (topBar && $('.hero')) {
+    const setHead = () => document.documentElement.style.setProperty('--head-h', topBar.getBoundingClientRect().height + 'px');
+    setHead();
+    addEventListener('resize', setHead);
+  }
+  const ind = $('[data-ind]');
+  if (ind) {
+    const slides = $$('.ind-slide', ind);
+    const tabs = $$('[data-ind-go]', ind);
+    const load = (el) => $$('[data-srcset], [data-src]', el).forEach((n) => {
+      if (n.dataset.srcset) { n.srcset = n.dataset.srcset; delete n.dataset.srcset; }
+      if (n.dataset.src) { n.src = n.dataset.src; delete n.dataset.src; }
+    });
+    let cur = 0;
+    const go = (i) => {
+      cur = (i + slides.length) % slides.length;
+      load(slides[cur]);
+      load(slides[(cur + 1) % slides.length]);   // следующее фото грузим заранее, чтобы смена была без рывка
+      slides.forEach((el, k) => el.classList.toggle('on', k === cur));
+      tabs.forEach((el, k) => {
+        el.classList.toggle('on', k === cur);
+        if (k === cur) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
+      });
+    };
+    tabs.forEach((el, k) => el.addEventListener('click', () => go(k)));
+    ind.addEventListener('animationend', (e) => { if (e.animationName === 'ind-fill') go(cur + 1); });
+    load(slides[1]);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ind.classList.add('auto');
+  }
+
   // ── «Редактировать» видно только тому, кто вошёл в админку (флаг без секретов) ──
   if (document.cookie.split('; ').includes('td_ed=1')) $$('[data-edit-link]').forEach((a) => { a.hidden = false; });
 })();
